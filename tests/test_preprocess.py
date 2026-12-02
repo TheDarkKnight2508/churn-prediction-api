@@ -1,8 +1,15 @@
 import numpy as np
 import pandas as pd
+import pytest
 
 from churn.preprocess import clean_features
+from churn.preprocess import build_preprocessor, load_data
+from churn import config
 
+@pytest.mark.skipif(not config.RAW_DATA_PATH.exists(), reason="raw CSV not available")
+def test_preprocessor_produces_45_features():
+    X, _ = load_data()
+    assert build_preprocessor(X).fit(X).get_feature_names_out().shape == (45,)
 
 def make_rows() -> pd.DataFrame:
     return pd.DataFrame({
