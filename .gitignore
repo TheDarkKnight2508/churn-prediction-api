@@ -10,7 +10,6 @@ __pycache__/
 
 # Data and model artifacts (large / regenerable)
 data/
-*.joblib
 
 # OS / editor
 .DS_Store
