@@ -3,6 +3,8 @@ from fastapi import FastAPI, HTTPException
 
 from churn.predict import load_artifact, predict_one
 from churn.schemas import CustomerIn, PredictionOut
+from fastapi.responses import RedirectResponse
+
 
 app = FastAPI(title="Churn Prediction API", version="0.1.0")
 
@@ -20,3 +22,7 @@ def health() -> dict:
 @app.post("/predict", response_model=PredictionOut)
 def predict(customer: CustomerIn) -> PredictionOut:
     return PredictionOut(**predict_one(customer.model_dump()))
+
+@app.get("/", include_in_schema=False)
+def root() -> RedirectResponse:
+    return RedirectResponse(url="/docs")
