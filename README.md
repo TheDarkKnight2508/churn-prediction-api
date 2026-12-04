@@ -6,7 +6,7 @@ A machine learning service that predicts the probability a telecom customer will
 
 > The free-tier instance may sleep when idle, so the first request after a pause can be slow (cold start).
 
-![CI](https://github.com/TheDarkKnight2508/churn-prediction-api/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/TheDarkKnight2508/churn-prediction-api/actions/workflows/ci.yaml/badge.svg)](https://github.com/TheDarkKnight2508/churn-prediction-api/actions/workflows/ci.yaml)
 
 ---
 
