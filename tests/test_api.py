@@ -51,3 +51,7 @@ def test_missing_field_is_422(client):
 def test_misspelled_field_is_422(client):
     body = {**{k: v for k, v in VALID.items() if k != "tenure"}, "Tenure": 1}
     assert client.post("/predict", json=body).status_code == 422
+
+def test_unknown_extra_field_is_422(client):
+    r = client.post("/predict", json={**VALID, "favourite_colour": "blue"})
+    assert r.status_code == 422
